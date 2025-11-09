@@ -1,0 +1,13 @@
+# Setup
+pip install -r requirements.txt
+mkdir -p models logs
+
+# Option 1: Run full pipeline
+python main.py
+
+# Option 2: Run steps individually
+python scripts/train_base.py
+python scripts/evaluate.py --model ./models/base_finetuned
+python scripts/train_ppo.py
+python scripts/evaluate.py --model ./models/ppo_trained_epoch_2
+python scripts/launch_interface.py --model ./models/ppo_trained_epoch_2
